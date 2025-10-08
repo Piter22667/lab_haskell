@@ -1,4 +1,3 @@
--- Основні таблиці
 CREATE TABLE students (
     id SERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
@@ -19,7 +18,6 @@ CREATE TABLE topics (
     description TEXT
 );
 
--- Зв'язки many-to-many
 CREATE TABLE topic_students (
     topic_id INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
     student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
@@ -32,7 +30,6 @@ CREATE TABLE topic_teachers (
     PRIMARY KEY (topic_id, teacher_id)
 );
 
--- Додаткові таблиці
 CREATE TABLE schedule (
     id SERIAL PRIMARY KEY,
     topic_id INTEGER NOT NULL REFERENCES topics(id) ON DELETE CASCADE,
@@ -71,7 +68,6 @@ CREATE TABLE answers (
     answer_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Індекси для покращення продуктивності
 CREATE INDEX idx_topic_students_topic ON topic_students(topic_id);
 CREATE INDEX idx_topic_students_student ON topic_students(student_id);
 CREATE INDEX idx_topic_teachers_topic ON topic_teachers(topic_id);
@@ -84,7 +80,6 @@ CREATE INDEX idx_questions_student ON questions(student_id);
 CREATE INDEX idx_answers_question ON answers(question_id);
 CREATE INDEX idx_answers_teacher ON answers(teacher_id);
 
--- Тестові дані
 INSERT INTO students (name, student_group, email) VALUES
     ('Ivan Petrenko', 'КН-301', 'ivan@student.edu'),
     ('Maria Kovalenko', 'КН-301', 'maria@student.edu'),
