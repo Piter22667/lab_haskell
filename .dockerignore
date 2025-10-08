@@ -1,0 +1,9 @@
+dist-newstyle/
+.stack-work/
+*.swp
+*.swo
+.git/
+.gitignore
+README.md
+.vscode/
+.dockerignore
