@@ -58,8 +58,7 @@ library
     import:           warnings
 
     -- Modules exported by the library.
-    exposed-modules:  MyLib
-                    ,  Database.Connection
+    exposed-modules:  Database.Connection
                     ,  Database.Entity
                     ,  Database.DAO.StudentDao
                     ,  Database.DAO.TeacherDao

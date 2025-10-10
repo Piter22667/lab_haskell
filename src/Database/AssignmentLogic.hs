@@ -60,22 +60,6 @@ assignTeacherToTopic conn topicId teacherId = do
                                 (topicId, teacherId)
                             return $ Right ()
 
--- -- Відкріпити студента від теми
--- unassignStudentFromTopic :: Connection -> Int -> Int -> IO Bool
--- unassignStudentFromTopic conn topicId studentId = do
---     n <- execute conn
---         "DELETE FROM topic_students WHERE topic_id = ? AND student_id = ?"
---         (topicId, studentId)
---     return (n > 0)
-
--- -- Відкріпити викладача від теми
--- unassignTeacherFromTopic :: Connection -> Int -> Int -> IO Bool
--- unassignTeacherFromTopic conn topicId teacherId = do
---     n <- execute conn
---         "DELETE FROM topic_teachers WHERE topic_id = ? AND teacher_id = ?"
---         (topicId, teacherId)
---     return (n > 0)
-
 -- Отримати студентів теми
 getTopicStudents :: Connection -> Int -> IO [Student]
 getTopicStudents conn topicId = 
